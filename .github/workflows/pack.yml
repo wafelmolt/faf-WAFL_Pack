@@ -33,6 +33,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check WAFL_MODS_TOKEN (what the token can see)
+        env:
+          GH_TOKEN: ${{ secrets.WAFL_MODS_TOKEN }}
+        run: |
+          [ -n "$GH_TOKEN" ] || { echo "::error::secret WAFL_MODS_TOKEN is empty or missing"; exit 1; }
+          for r in SupplyNetwork DarkSideI18n DarkLegacyHotfix DarkLegacyAIPatch LLMCommander; do
+            gh api "repos/wafelmolt/faf-WAFL_$r" --jq '"ok " + .full_name' || echo "::error::token cannot read faf-WAFL_$r"
+          done
+
       - name: Fetch mods, count changes
         id: sync
         run: python3 tools/sync.py ${{ inputs.force && '--force' || '' }}
