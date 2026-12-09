@@ -15,6 +15,7 @@ final = '--final' in sys.argv
 root = pathlib.Path(__file__).resolve().parent.parent
 cfg = json.loads((root / 'pack.json').read_text())
 state = json.loads((root / 'build' / 'state.json').read_text())
+repos = json.loads((root / 'build' / 'repos.json').read_text())
 day = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d')
 out.mkdir(parents=True, exist_ok=True)
 
@@ -38,8 +39,7 @@ for profile in ('classic', 'debug'):
     if profile == 'classic':
         for m in cfg['mods']:
             if 'strip' in m:  # script lives in the mod's own repo checkout (tools/sync.py)
-                repo = root / 'build' / 'work' / f"{m['repo']}@{m['ref'].replace('/', '_')}"
-                subprocess.check_call([sys.executable, '-I', str(repo / m['strip']), str(tree / m['name'])], stdout=subprocess.DEVNULL)
+                subprocess.check_call([sys.executable, '-I', str(pathlib.Path(repos[m['name']]) / m['strip']), str(tree / m['name'])], stdout=subprocess.DEVNULL)
     ver = cfg['version'] if final else f"{cfg['version']}-SNAPSHOT.{day}+{sha(tree)}"
     full = ver + ('.debug' if profile == 'debug' else '')
     (tree / 'WAFL_pack-MANIFEST.md').write_text(manifest(full), encoding='utf-8')

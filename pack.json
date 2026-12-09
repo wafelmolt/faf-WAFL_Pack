@@ -11,7 +11,7 @@
    "label": "Supply Network (+ Evolving Unit Cap)",
    "prefix": "5b7d42a6-5719-wafl-40f7-9ec1e5de",
    "repo": "faf-WAFL_SupplyNetwork",
-   "ref": "main",
+   "ref": "release/*",
    "path": "mod/WAFL_SupplyNetwork",
    "watch": [
     "mod"
@@ -22,7 +22,7 @@
    "label": "SupplyNetwork DLAI Compat (+ EvolvingCap)",
    "prefix": "df5e623b-21be-wafl-4795-8a343f79",
    "repo": "faf-WAFL_SupplyNetwork",
-   "ref": "main",
+   "ref": "release/*",
    "path": "mod/WAFL_SupplyNetworkDLAICompat",
    "watch": [
     "mod"
@@ -43,7 +43,7 @@
    "label": "DarkLegacyAI Coop Patch",
    "prefix": "3ccdfdfd-7dba-wafl-4c11-b3b1f822",
    "repo": "faf-WAFL_DarkLegacyAIPatch",
-   "ref": "main",
+   "ref": "release/*",
    "path": "mod/WAFL_DarkLegacyAIPatch",
    "watch": [
     "mod"
@@ -60,7 +60,7 @@
    "prefix": "225ee512-1e6a-wafl-4aae-bc5559ad",
    "after_dl": true,
    "repo": "faf-WAFL_DarkSideI18n",
-   "ref": "main",
+   "ref": "release/*",
    "path": "mod/WAFL_DarkSideI18n",
    "watch": [
     "mod",
@@ -76,7 +76,7 @@
    "after_dlu": true,
    "calver": true,
    "repo": "faf-WAFL_DarkLegacyHotfix",
-   "ref": "main",
+   "ref": "release/*",
    "path": "mod/WAFL_DarkLegacyHotfix",
    "watch": [
     "mod"
@@ -87,7 +87,7 @@
    "label": "LLM Commander",
    "ordered": false,
    "repo": "faf-WAFL_LLMCommander",
-   "ref": "release/0.2.0-preview",
+   "ref": "release/*",
    "path": "mod/WAFL_LLMCommander",
    "watch": [
     "mod"

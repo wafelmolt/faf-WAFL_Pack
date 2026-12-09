@@ -1,23 +1,20 @@
 name: pack
 
-# Rebuild the pack when >= 2 mods changed since the last pack (tools/sync.py).
-# repository_dispatch "mod-updated" is sent by each mod repo after its own CI (see docs/notify-pack.yml).
+# Nightly: rebuild the pack when at least 1 mod changed since the last pack (tools/sync.py).
+# Each repo mod is taken from its newest release/* branch (main if none).
 on:
-  repository_dispatch:
-    types: [mod-updated]
+  schedule:
+    - cron: "0 2 * * *"  # 03:00 Paris in winter
   workflow_dispatch:
     inputs:
       force:
-        description: Rebuild even if fewer than 2 mods changed
+        description: Rebuild even if no mod changed
         type: boolean
         default: false
       final:
         description: Final release (no SNAPSHOT suffix), only once validated in game
         type: boolean
         default: false
-  push:
-    branches: [main]
-    paths: ["mods/**", "pack.json", "tools/**"]
 
 concurrency:
   group: pack
