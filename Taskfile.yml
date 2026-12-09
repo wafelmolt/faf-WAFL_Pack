@@ -1,0 +1,12 @@
+version: "3"
+# Local run of the CI steps. Needs git access to the mod repos (set WAFL_MODS_TOKEN if private).
+tasks:
+  sync:
+    desc: Fetch mods into build/src, count changes
+    cmds: [python3 tools/sync.py {{.CLI_ARGS}}]
+  build:
+    desc: Load order + classic and debug zips in build/out (use -- --final for a final release)
+    deps: [sync]
+    cmds:
+      - python3 tools/wafl_order.py build/src
+      - python3 tools/build_variants.py build/src build/out {{.CLI_ARGS}}

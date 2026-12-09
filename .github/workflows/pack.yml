@@ -1,0 +1,67 @@
+name: pack
+
+# Rebuild the pack when >= 2 mods changed since the last pack (tools/sync.py).
+# repository_dispatch "mod-updated" is sent by each mod repo after its own CI (see docs/notify-pack.yml).
+on:
+  repository_dispatch:
+    types: [mod-updated]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Rebuild even if fewer than 2 mods changed
+        type: boolean
+        default: false
+      final:
+        description: Final release (no SNAPSHOT suffix), only once validated in game
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ["mods/**", "pack.json", "tools/**"]
+
+concurrency:
+  group: pack
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      WAFL_MODS_TOKEN: ${{ secrets.WAFL_MODS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch mods, count changes
+        id: sync
+        run: python3 tools/sync.py ${{ inputs.force && '--force' || '' }}
+
+      - name: Load order, build classic + debug
+        if: steps.sync.outputs.rebuild == 'true'
+        run: |
+          python3 tools/wafl_order.py build/src
+          python3 tools/build_variants.py build/src build/out ${{ inputs.final && '--final' || '' }}
+
+      - name: GitHub Release
+        if: steps.sync.outputs.rebuild == 'true'
+        run: |
+          TAG=$(python3 -c "import json;print(json.load(open('build/out/release.json'))['tag'])")
+          PRE=$(python3 -c "import json;print('--prerelease' if json.load(open('build/out/release.json'))['snapshot'] else '')")
+          python3 tools/changelog.py notes > build/notes.md
+          gh release create "$TAG" build/out/*.zip --title "$TAG" --notes-file build/notes.md $PRE
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+
+      - name: Update CHANGELOG and packed trees on main (trunk, no PR)
+        if: steps.sync.outputs.rebuild == 'true'
+        run: |
+          python3 tools/changelog.py release "${TAG#v}"
+          python3 tools/record_packed.py
+          git config user.name "wafelmolt-pack-bot"
+          git config user.email "noreply@github.com"
+          git add CHANGELOG.md pack.json
+          git commit -m "release ${TAG}: changelog and packed mod trees"
+          git push origin HEAD:main
