@@ -12,7 +12,7 @@ on:
         type: boolean
         default: false
       final:
-        description: Final release (no SNAPSHOT suffix), only once validated in game. Run on a tag: the pack takes the tag's name and version
+        description: "Final release (no SNAPSHOT suffix), only once validated in game. Run on a tag: the pack takes the tag's name and version"
         type: boolean
         default: false
 
