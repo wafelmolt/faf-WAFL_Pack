@@ -4,7 +4,7 @@ Packaging of the complete **WAFL** mod pack for Forged Alliance Forever: load or
 
 ## How it works
 
-1. Every night (02:00 UTC) the `pack` workflow runs. `tools/sync.py` fetches every mod (`pack.json`: repo, ref, path; ref `release/*` = newest `release/<version>` branch, `main` if none; the four mods without a repo are vendored in `mods/`), runs their prebuild, and compares the git tree hash of each mod with `pack.json["packed"]`.
+1. Every night (02:00 UTC) the `pack` workflow runs. `tools/sync.py` fetches every mod (`pack.json`: repo, ref, path; ref `release/*` = newest `release/<version>` branch, `main` if none; every mod now has its own repository, the former vendored `mods/` folder is gone), runs their prebuild, and compares the git tree hash of each mod with `pack.json["packed"]`.
 2. If **at least 1 mod changed** since the last pack (or manual `force`), `tools/wafl_order.py` writes the load-order block in each `mod_info.lua`, and `tools/build_variants.py` builds:
    - **classic**: `WAFL_pack-X.Y.Z-SNAPSHOT.<yyyymmdd>+<sha7>.zip` (debug code stripped from LLM Commander),
    - **debug**: `...<sha7>.debug.zip`.
