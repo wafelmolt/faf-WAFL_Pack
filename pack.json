@@ -4,7 +4,13 @@
   {
    "name": "WAFL_DarkLegacyLobbyPatch",
    "label": "Lobby Limits Patch",
-   "prefix": "a5fc2685-f77a-wafl-47ef-a3540d9c"
+   "prefix": "a5fc2685-f77a-wafl-47ef-a3540d9c",
+   "repo": "faf-WAFL_DarkLegacyLobbyPatch",
+   "ref": "release/*",
+   "path": "mod/WAFL_DarkLegacyLobbyPatch",
+   "watch": [
+    "mod"
+   ]
   },
   {
    "name": "WAFL_SupplyNetwork",
@@ -31,12 +37,24 @@
   {
    "name": "WAFL_ResearchStation",
    "label": "Station de recherche",
-   "prefix": "ea3632b8-ebab-wafl-42a1-a288ac51"
+   "prefix": "ea3632b8-ebab-wafl-42a1-a288ac51",
+   "repo": "faf-WAFL_Research",
+   "ref": "release/*",
+   "path": "mod/WAFL_ResearchStation",
+   "watch": [
+    "mod"
+   ]
   },
   {
    "name": "WAFL_ResearchPacingPatch",
    "label": "ResearchMode Pacing Patch",
-   "prefix": "3116d451-dba1-wafl-4a5e-9d7c2b41rpp"
+   "prefix": "3116d451-dba1-wafl-4a5e-9d7c2b41rpp",
+   "repo": "faf-WAFL_Research",
+   "ref": "release/*",
+   "path": "mod/WAFL_ResearchPacingPatch",
+   "watch": [
+    "mod"
+   ]
   },
   {
    "name": "WAFL_DarkLegacyAIPatch",
@@ -52,7 +70,13 @@
   {
    "name": "WAFL_Perf",
    "label": "Perf",
-   "prefix": "7c3e9a15-62f0-wafl-b4d8-2e61c9f0a7"
+   "prefix": "7c3e9a15-62f0-wafl-b4d8-2e61c9f0a7",
+   "repo": "faf-WAFL_Perf",
+   "ref": "release/*",
+   "path": "mod/WAFL_Perf",
+   "watch": [
+    "mod"
+   ]
   },
   {
    "name": "WAFL_DarkSideI18n",
