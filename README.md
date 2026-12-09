@@ -11,7 +11,7 @@ Packaging of the complete **WAFL** mod pack for Forged Alliance Forever: load or
 3. A GitHub Release (prerelease while SNAPSHOT) is created with the `## [Non publié]` section of `CHANGELOG.md` as notes. The bot then commits to `main` (trunk-based, no PR): the section becomes dated, `packed` is updated.
 4. Nothing changed: no build, no release.
 
-The pack version (`pack.json["version"]`, semver) is chosen by hand: major = mod added or removed, minor = new feature, patch = bug fix. `workflow_dispatch` with `final` drops the SNAPSHOT suffix once the pack is validated in game.
+The pack version (`pack.json["version"]`, semver) is chosen by hand: major = mod added or removed, minor = new feature, patch = bug fix. `workflow_dispatch` with `final` drops the SNAPSHOT suffix once the pack is validated in game. If it is run on a tag, the pack version and the Release are named after that tag (leading `v` stripped from the version).
 
 ## Development
 
