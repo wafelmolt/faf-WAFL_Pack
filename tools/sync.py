@@ -24,7 +24,8 @@ def remote(repo):
     if not tok:
         return url, []
     basic = base64.b64encode(f'x-access-token:{tok}'.encode()).decode()
-    return url, ['-c', f'http.https://github.com/.extraheader=AUTHORIZATION: basic {basic}']
+    # the empty value first drops the GITHUB_TOKEN header that actions/checkout persists (two headers = HTTP 400)
+    return url, ['-c', 'http.https://github.com/.extraheader=', '-c', f'http.https://github.com/.extraheader=AUTHORIZATION: basic {basic}']
 
 def resolve(repo, ref):
     if ref != 'release/*':
