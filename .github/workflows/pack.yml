@@ -12,7 +12,7 @@ on:
         type: boolean
         default: false
       final:
-        description: Final release (no SNAPSHOT suffix), only once validated in game
+        description: Final release (no SNAPSHOT suffix), only once validated in game. Run on a tag: the pack takes the tag's name and version
         type: boolean
         default: false
 
@@ -41,7 +41,7 @@ jobs:
         if: steps.sync.outputs.rebuild == 'true'
         run: |
           python3 tools/wafl_order.py build/src
-          python3 tools/build_variants.py build/src build/out ${{ inputs.final && '--final' || '' }}
+          python3 tools/build_variants.py build/src build/out ${{ inputs.final && '--final' || '' }} ${{ inputs.final && github.ref_type == 'tag' && format('--tag {0}', github.ref_name) || '' }}
 
       - name: GitHub Release
         if: steps.sync.outputs.rebuild == 'true'
@@ -55,7 +55,8 @@ jobs:
       - name: Update CHANGELOG and packed trees on main (trunk, no PR)
         if: steps.sync.outputs.rebuild == 'true'
         run: |
-          python3 tools/changelog.py release "${TAG#v}"
+          git fetch --depth 1 origin main && git checkout -f -B main FETCH_HEAD  # a tag run still commits to main
+          python3 tools/changelog.py release "$TAG"
           python3 tools/record_packed.py
           git config user.name "wafelmolt-pack-bot"
           git config user.email "noreply@github.com"
