@@ -8,7 +8,9 @@ Auteur : Wafèlmolt. Versions du pack en semver (MAJEUR.MINEUR.CORRECTIF), sché
 - Tant que le pack n'est pas validé en jeu : `X.Y.Z-SNAPSHOT.aaaammjj+SHA` (SHA = 7 premiers caractères du sha256 du contenu). Une fois validé : `X.Y.Z` seul.
 - Chaque mod garde son propre vN (uid = préfixe fixe + vN).
 
-## [Non publié] — mods mis à jour depuis 3.0.0-SNAPSHOT.20261209+ddea162 (nouvelle archive dès 2 mods mis à jour)
+## [Non publié] — mods updated since 3.0.0-SNAPSHOT.20261209+2fe819f
+
+## 3.0.0-SNAPSHOT.20261209+2fe819f (09/12/2026)
 
 - **Modset** (03/12/2026) : ne plus activer Infinite Mass Extractors, doublon de DarkLegacy Units v26. Le bloc `after` de nos mods le cite encore, sans effet s'il n'est pas installé.
 
