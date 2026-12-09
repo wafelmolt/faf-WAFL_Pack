@@ -5,7 +5,7 @@ Usage: build_variants.py <src_dir> <out_dir> [--final [--tag NAME]]
   classic: mods with "strip" in pack.json go through their own strip script (debug code removed)
   debug:   mods as they are
 Name: WAFL_pack-<version>-SNAPSHOT.<yyyymmdd>+<sha7>[.debug].zip ; --final drops the SNAPSHOT part;
---tag NAME (with --final, workflow run on a tag): the pack version and release tag are the tag name (leading v stripped).
+--tag NAME (with --final, workflow run on a tag): the pack version and release tag are the tag name.
 sha7 = sha256 of the "sha256  path" list of the tree (sorted, WAFL_pack-* files excluded).
 Writes <out_dir>/release.json: {"tag", "files", "snapshot"}.
 """
@@ -42,7 +42,7 @@ for profile in ('classic', 'debug'):
         for m in cfg['mods']:
             if 'strip' in m:  # script lives in the mod's own repo checkout (tools/sync.py)
                 subprocess.check_call([sys.executable, '-I', str(pathlib.Path(repos[m['name']]) / m['strip']), str(tree / m['name'])], stdout=subprocess.DEVNULL)
-    ver = (tag.removeprefix('v') if tag else cfg['version']) if final else f"{cfg['version']}-SNAPSHOT.{day}+{sha(tree)}"
+    ver = (tag if tag else cfg['version']) if final else f"{cfg['version']}-SNAPSHOT.{day}+{sha(tree)}"
     full = ver + ('.debug' if profile == 'debug' else '')
     (tree / 'WAFL_pack-MANIFEST.md').write_text(manifest(full), encoding='utf-8')
     shutil.copy(root / 'CHANGELOG.md', tree / 'WAFL_pack-CHANGELOG.md')
@@ -53,4 +53,4 @@ for profile in ('classic', 'debug'):
                 zf.write(p, p.relative_to(tree).as_posix())
     files.append(str(z)); names[profile] = ver
     print(z)
-(out / 'release.json').write_text(json.dumps({'tag': tag or 'v' + names['classic'], 'files': files, 'snapshot': not final}))
+(out / 'release.json').write_text(json.dumps({'tag': tag or names['classic'], 'files': files, 'snapshot': not final}))

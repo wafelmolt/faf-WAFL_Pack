@@ -56,7 +56,7 @@ jobs:
         if: steps.sync.outputs.rebuild == 'true'
         run: |
           git fetch --depth 1 origin main && git checkout -f -B main FETCH_HEAD  # a tag run still commits to main
-          python3 tools/changelog.py release "${TAG#v}"
+          python3 tools/changelog.py release "$TAG"
           python3 tools/record_packed.py
           git config user.name "wafelmolt-pack-bot"
           git config user.email "noreply@github.com"
