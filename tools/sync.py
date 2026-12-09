@@ -8,7 +8,7 @@ Rebuild (nightly) when >= 1 mod changed, or on --force.
 "ref": "release/*" = newest release/<version> branch of the repo (natural sort), else main.
 Env: WAFL_MODS_TOKEN = token that can read the private mod repos.
 """
-import json, os, pathlib, re, shutil, subprocess, sys
+import base64, json, os, pathlib, re, shutil, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BUILD, SRC, WORK = ROOT / 'build', ROOT / 'build' / 'src', ROOT / 'build' / 'work'
@@ -17,12 +17,21 @@ THRESHOLD = 1
 def git(cwd, *a):
     return subprocess.check_output(['git', '-C', str(cwd), *a], text=True).strip()
 
+def remote(repo):
+    """URL + git options. Token goes in an Authorization header (as actions/checkout does), never in the URL."""
+    url = f'https://github.com/wafelmolt/{repo}'
+    tok = os.environ.get('WAFL_MODS_TOKEN', '').strip()
+    if not tok:
+        return url, []
+    basic = base64.b64encode(f'x-access-token:{tok}'.encode()).decode()
+    # the empty value first drops the GITHUB_TOKEN header that actions/checkout persists (two headers = HTTP 400)
+    return url, ['-c', 'http.https://github.com/.extraheader=', '-c', f'http.https://github.com/.extraheader=AUTHORIZATION: basic {basic}']
+
 def resolve(repo, ref):
     if ref != 'release/*':
         return ref
-    tok = os.environ.get('WAFL_MODS_TOKEN')
-    url = f'https://x-access-token:{tok}@github.com/wafelmolt/{repo}' if tok else f'https://github.com/wafelmolt/{repo}'
-    heads = subprocess.check_output(['git', 'ls-remote', '--heads', url, 'refs/heads/release/*'], text=True).split()[1::2]
+    url, opts = remote(repo)
+    heads = subprocess.check_output(['git', *opts, 'ls-remote', '--heads', url, 'refs/heads/release/*'], text=True).split()[1::2]
     nat = lambda h: [int(n) for n in re.findall(r'\d+', h)]
     return max(heads, key=nat).removeprefix('refs/heads/') if heads else 'main'
 
@@ -30,9 +39,8 @@ def clone(repo, ref, cache={}):
     ref = resolve(repo, ref)
     if (repo, ref) not in cache:
         dest = WORK / f'{repo}@{ref.replace("/", "_")}'
-        tok = os.environ.get('WAFL_MODS_TOKEN')
-        url = f'https://x-access-token:{tok}@github.com/wafelmolt/{repo}' if tok else f'https://github.com/wafelmolt/{repo}'
-        subprocess.check_call(['git', 'clone', '-q', '--depth', '1', '--branch', ref, url, str(dest)])
+        url, opts = remote(repo)
+        subprocess.check_call(['git', *opts, 'clone', '-q', '--depth', '1', '--branch', ref, url, str(dest)])
         cache[(repo, ref)] = dest
         print(f'{repo}: {ref}')
     return cache[(repo, ref)]
