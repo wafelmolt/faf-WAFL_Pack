@@ -1,6 +1,6 @@
 # Pack WAFL — journal des versions
 
-Auteur : Wafèlmolt. Versions du pack en semver (MAJEUR.MINEUR.CORRECTIF), schéma validé par Thibaud le 01/12/2026.
+Auteur : Wafèlmolt. Versions du pack en semver (MAJEUR.MINEUR.CORRECTIF), schéma validé par Wafèlmolt le 01/12/2026.
 
 - MAJEUR : ajout d'un mod au pack.
 - MINEUR : nouvelle fonction dans un mod.
@@ -18,7 +18,7 @@ Auteur : Wafèlmolt. Versions du pack en semver (MAJEUR.MINEUR.CORRECTIF), sché
 
 ## 3.0.0-SNAPSHOT.20261209+ddea162 et 3.0.0-SNAPSHOT.20261209+dfb159e.debug (09/12/2026, non testés en jeu)
 
-**MAJEUR : 3.0.0.** Deux mods disparaissent du pack (fusionnés dans d'autres) : un modset existant ne peut plus être repris tel quel, d'où le changement de majeur (jugé le 09/12 ; la règle de Thibaud ne couvre que l'ajout de mod). Deux distributions, comme la 2.0.0 du 09/12 : classique (`WAFL_pack-3.0.0-SNAPSHOT.20261209+ddea162.zip`) et debug (`WAFL_pack-3.0.0-SNAPSHOT.20261209+dfb159e.debug.zip`, seul LLM Commander diffère, bissection mémoire et sonde compilées).
+**MAJEUR : 3.0.0.** Deux mods disparaissent du pack (fusionnés dans d'autres) : un modset existant ne peut plus être repris tel quel, d'où le changement de majeur (jugé le 09/12 ; la règle de Wafèlmolt ne couvre que l'ajout de mod). Deux distributions, comme la 2.0.0 du 09/12 : classique (`WAFL_pack-3.0.0-SNAPSHOT.20261209+ddea162.zip`) et debug (`WAFL_pack-3.0.0-SNAPSHOT.20261209+dfb159e.debug.zip`, seul LLM Commander diffère, bissection mémoire et sonde compilées).
 
 - **WAFL_SupplyNetwork v23** (09/12/2026, monorepo wafelmolt/faf-WAFL_SupplyNetwork, PR #1) : fusion d'Evolving Unit Cap (v26) dans Supply Network ; switches de lobby `EUC_Enabled` et `SN_Enabled` (actifs par défaut) ; usines rééquilibrées (portée 17, débit 20, batterie limitée via `SN_FactoryBattery` 1500/2000/3000, plus ni racine ni relais). Non testé en jeu. Retire du pack : Evolving Unit Cap (en conflit).
 - **WAFL_SupplyNetworkDLAICompat v22** (09/12/2026, même dépôt) : fusion d'EvolvingCap DLAI Compat (v21 : `CapAI.lua`) et de SupplyNetwork DLAI Compat (`SupplyAI.lua`). Retire du pack : EvolvingCap DLAI Compat (en conflit).
@@ -28,7 +28,7 @@ Auteur : Wafèlmolt. Versions du pack en semver (MAJEUR.MINEUR.CORRECTIF), sché
 
 ## 2.0.0-SNAPSHOT.20261209+d73b610 et 2.0.0-SNAPSHOT.20261209+0cf8fe2.debug (09/12/2026, non testés en jeu)
 
-**Deux distributions du pack** (demande de Thibaud, 09/12). Seul LLM Commander diffère ; les autres mods sont identiques à 28f97fb.
+**Deux distributions du pack** (demande de Wafèlmolt, 09/12). Seul LLM Commander diffère ; les autres mods sont identiques à 28f97fb.
 
 - **Classique** (`WAFL_pack-2.0.0-SNAPSHOT.20261209+d73b610.zip`) : sans bissection mémoire, bancs ni sonde (code retiré à la compilation par `tools/strip_debug.py` du dépôt LLM Commander).
 - **Debug** (`WAFL_pack-2.0.0-SNAPSHOT.20261209+0cf8fe2.debug.zip`) : option de lobby `WAFL_LLM_Bisect` (full, state, probe, etapes, bench, bench1 à bench6) et sonde mémoire compilées.
@@ -53,7 +53,7 @@ Nouvelle archive de la 2.0.0 (non figée). Un mod a une nouvelle version depuis 
 
 ## 2.0.0-SNAPSHOT.20261208+6243214 — WAFL_pack-2.0.0-SNAPSHOT.20261208+6243214.zip (08/12/2026, non testé en jeu)
 
-**MAJEUR : deux mods ajoutés au pack** (demande de Thibaud, 08/12). Contenu = dernières archives de chaque mod.
+**MAJEUR : deux mods ajoutés au pack** (demande de Wafèlmolt, 08/12). Contenu = dernières archives de chaque mod.
 
 - **DarkLegacy Hotfix v6, snapshot 6d60fb3** (`DarkLegacyHotfix/WAFL_DarkLegacyHotfix_v6-SNAPSHOT.20261206+6d60fb3.zip`, uid `...1d7313035dv6`) : relance auto des constructions figées seulement en Building/Repairing (pas Reclaiming) ; postes d'ingénierie retirés (corrigés en amont par DarkLegacy Units v27) ; restauration du BuildRate des SMD/ADM (DLU force 50 sur DEFENSE ; restauré pour DEFENSE+SILO/ANTIMISSILE) ; bouton Recovery Legacy ACU. Dernier de la chaîne d'ordre de chargement, aussi après DarkLegacyUnits.
 - **LLM Commander 0.1.0-preview « Monkeylord »** (dépôt wafelmolt/faf-WAFL_LLMCommander, `main` 52eb3e3, uid `...7f2e9d3cv0-1-0`) : mod côté jeu seulement. Tous les joueurs ont besoin du mod ; seul le joueur qui lance le pont a besoin du programme `wafl-llm-bridge` (archive CI du dépôt, à part). Numérotation propre au mod (semver, fichier VERSION), son bloc d'ordre de chargement est dans son propre mod_info.lua.
@@ -61,7 +61,7 @@ Nouvelle archive de la 2.0.0 (non figée). Un mod a une nouvelle version depuis 
 
 ## 1.1.0-SNAPSHOT.20261208+548b1a8 — WAFL_pack-1.1.0-SNAPSHOT.20261208+548b1a8.zip (08/12/2026, non testé en jeu)
 
-Archive demandée par Thibaud (08/12) : dernières versions de chaque mod, snapshots comprises. Un mod a une nouvelle snapshot depuis b180861 :
+Archive demandée par Wafèlmolt (08/12) : dernières versions de chaque mod, snapshots comprises. Un mod a une nouvelle snapshot depuis b180861 :
 
 - **DarkLegacyAI Coop Patch v10-SNAPSHOT.20261207+e9fd5da** (07/12/2026, non testé) : les IA construisent désormais des stations de recherche [WAFL] (3 max, énergie en surplus, ingénieur inactif).
 - Inchangés depuis b180861 : Lobby v11, Cap v26, Cap DLAI Compat v21 (cea491b), Supply v22 (500552d), Supply DLAI Compat v22 (96cde3e), Station v18, Pacing v6, Perf v6, i18n v5 (76dfbf7).
@@ -114,7 +114,7 @@ Nouvelle archive de la 1.1.0 (non figée). Deux mods ont bougé depuis l'archive
 Nouvelle archive de la 1.1.0 (non figée). Mêmes numéros de mods que l'archive 620e7ac ; deux mods ont une nouvelle snapshot du même vN :
 
 - **EvolvingCap DLAI Compat v21, nouvelle snapshot** (`EvolvingCapDLAICompat/WAFL_EvolvingCapDLAICompat_v21-SNAPSHOT.20261203+a0a582a.zip`, uid inchangé `...86d4v21`) : minuteurs retirés (plus de délai fixe entre paliers ni d'attente après coupure ; l'IA n'améliore simplement pas pendant une coupure) ; le Centre n'est plus reposé ni terminé dans une zone tenue par l'ennemi (3 unités armées ou plus à moins de 60). Après une destruction, les ingénieurs aident de nouveau les améliorations jusqu'à retrouver l'ancien palier.
-- **Supply Network v22, nouvelle snapshot** (`SupplyNetwork/WAFL_SupplyNetwork_v22-SNAPSHOT.20261203+4089600.zip`, uid inchangé `...9ec1e5dev22`) : malus de réserve basse sur une courbe exponentielle validée par Thibaud, 8 paliers de 12,5 % (cadence / vitesse : 1 / 1 à 75 % et plus, 0,70 / 0,69, 0,49 / 0,47, 0,34 / 0,31, 0,23 / 0,19, 0,16 / 0,11, puis 0,10 / 0,05 sous 12,5 % et à sec). Remplace la table de la v22 du pack (épuisée : 0,25 / 0,6).
+- **Supply Network v22, nouvelle snapshot** (`SupplyNetwork/WAFL_SupplyNetwork_v22-SNAPSHOT.20261203+4089600.zip`, uid inchangé `...9ec1e5dev22`) : malus de réserve basse sur une courbe exponentielle validée par Wafèlmolt, 8 paliers de 12,5 % (cadence / vitesse : 1 / 1 à 75 % et plus, 0,70 / 0,69, 0,49 / 0,47, 0,34 / 0,31, 0,23 / 0,19, 0,16 / 0,11, puis 0,10 / 0,05 sous 12,5 % et à sec). Remplace la table de la v22 du pack (épuisée : 0,25 / 0,6).
 - Inchangés depuis 620e7ac : Lobby v11, Cap v26, SupplyNetwork DLAI Compat v21, Station v18, Pacing v6, AI Patch v10, Perf v6, i18n v5.
 
 ## 1.1.0-SNAPSHOT.20261203+620e7ac — WAFL_pack-1.1.0-SNAPSHOT.20261203+620e7ac.zip (03/12/2026, non testé en jeu)
