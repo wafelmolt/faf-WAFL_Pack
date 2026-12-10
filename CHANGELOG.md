@@ -14,6 +14,8 @@ Author: Wafèlmolt. Pack versions use semver (MAJOR.MINOR.PATCH), scheme validat
 
 ## 3.0.0 (2026-12-10)
 
+## 3.0.0 (2026-12-10)
+
 **First final release of the pack (3.0.0).** Content is the 3.0.0 snapshot line below (changes listed there), now published without the SNAPSHOT suffix. Hotfix 2026.12.2 tag = licence and docs only, mod files identical to 2026.12.1. LLM Commander 0.2.0-preview is included as is, on purpose, although not validated in game.
 
 **MAJOR: 3.0.0.** Two mods leave the pack (merged into others): an existing modset can no longer be reused as is, hence the major bump (judged on 12-09; the author's rule only covers adding a mod). Two distributions, like 2.0.0 of 12-09: classic (`WAFL_pack-3.0.0-SNAPSHOT.20261209+ddea162.zip`) and debug (`WAFL_pack-3.0.0-SNAPSHOT.20261209+dfb159e.debug.zip`, only LLM Commander differs, memory bisection and probe compiled in).
