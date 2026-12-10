@@ -26,3 +26,8 @@ Trunk-based: short-lived branches, small PRs into `main`. Local run: `task build
 GitHub disables scheduled workflows after 60 days without repository activity; re-enable them in the Actions tab if that happens.
 
 Author: Wafèlmolt.
+
+## Credits
+- **Dark Legacy** and **Research Mode**: by lllDarkSidelll (DarkSide), original author; used with their permission, with attribution.
+- **DarkLegacyAI (DLAI)**: DarkSide's fork of GongAI / M28AI (CC BY-NC-SA 4.0); credit goes to the authors of GongAI and M28AI as well.
+- **DarkLegacyUnits (DLU)**: DarkSide's compilation of third-party unit packs (GPL-3.0).
