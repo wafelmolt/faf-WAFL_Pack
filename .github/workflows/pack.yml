@@ -61,7 +61,10 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             # release (or draft) created by hand on the tag: fill it instead of failing
             gh release upload "$TAG" build/out/*.zip --clobber
-            gh release edit "$TAG" --title "$TAG" --notes-file build/notes.md --draft=false ${PRE:+--prerelease}
+            BODY=$(gh release view "$TAG" --json body --jq .body)
+            # keep hand-written release notes; only fill them when empty
+            if [ -z "$(echo "$BODY" | tr -d '[:space:]')" ]; then NOTES="--notes-file build/notes.md"; else NOTES=""; fi
+            gh release edit "$TAG" --title "$TAG" $NOTES --draft=false ${PRE:+--prerelease}
           else
             gh release create "$TAG" build/out/*.zip --title "$TAG" --notes-file build/notes.md $PRE
           fi
