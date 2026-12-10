@@ -58,7 +58,13 @@ jobs:
           TAG=$(python3 -c "import json;print(json.load(open('build/out/release.json'))['tag'])")
           PRE=$(python3 -c "import json;print('--prerelease' if json.load(open('build/out/release.json'))['snapshot'] else '')")
           python3 tools/changelog.py notes > build/notes.md
-          gh release create "$TAG" build/out/*.zip --title "$TAG" --notes-file build/notes.md $PRE
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            # release (or draft) created by hand on the tag: fill it instead of failing
+            gh release upload "$TAG" build/out/*.zip --clobber
+            gh release edit "$TAG" --title "$TAG" --notes-file build/notes.md --draft=false ${PRE:+--prerelease}
+          else
+            gh release create "$TAG" build/out/*.zip --title "$TAG" --notes-file build/notes.md $PRE
+          fi
           echo "TAG=$TAG" >> "$GITHUB_ENV"
 
       - name: Update CHANGELOG and packed trees on main (trunk, no PR)
