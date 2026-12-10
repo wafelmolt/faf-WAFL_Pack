@@ -8,7 +8,7 @@ Packaging of the complete **WAFL** mod pack for Forged Alliance Forever: load or
 2. If **at least 1 mod changed** since the last pack (or manual `force`), `tools/wafl_order.py` writes the load-order block in each `mod_info.lua`, and `tools/build_variants.py` builds:
    - **classic**: `WAFL_pack-X.Y.Z-SNAPSHOT.<yyyymmdd>+<sha7>.zip` (debug code stripped from LLM Commander),
    - **debug**: `...<sha7>.debug.zip`.
-3. A GitHub Release (prerelease while SNAPSHOT) is created with the `## [Non publié]` section of `CHANGELOG.md` as notes. The bot then commits to `main` (trunk-based, no PR): the section becomes dated, `packed` is updated.
+3. A GitHub Release (prerelease while SNAPSHOT) is created with the `## [Unreleased]` section of `CHANGELOG.md` as notes. The bot then commits to `main` (trunk-based, no PR): the section becomes dated, `packed` is updated.
 4. Nothing changed: no build, no release.
 
 The pack version (`pack.json["version"]`, semver) is chosen by hand: major = mod added or removed, minor = new feature, patch = bug fix. `workflow_dispatch` with `final` drops the SNAPSHOT suffix once the pack is validated in game. If it is run on a tag, the pack version and the Release are named after that tag.
