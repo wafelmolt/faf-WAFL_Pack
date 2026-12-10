@@ -8,7 +8,9 @@ Auteur : Wafèlmolt. Versions du pack en semver (MAJEUR.MINEUR.CORRECTIF), sché
 - Tant que le pack n'est pas validé en jeu : `X.Y.Z-SNAPSHOT.aaaammjj+SHA` (SHA = 7 premiers caractères du sha256 du contenu). Une fois validé : `X.Y.Z` seul.
 - Chaque mod garde son propre vN (uid = préfixe fixe + vN).
 
-## [Non publié] — mods updated since 3.0.0-SNAPSHOT.20261209+2fe819f
+## [Non publié] — mods updated since 3.0.0-SNAPSHOT.20261210+2fe819f
+
+## 3.0.0-SNAPSHOT.20261210+2fe819f (10/12/2026)
 
 ## 3.0.0-SNAPSHOT.20261209+2fe819f (09/12/2026)
 
