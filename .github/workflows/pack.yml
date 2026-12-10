@@ -58,6 +58,15 @@ jobs:
           TAG=$(python3 -c "import json;print(json.load(open('build/out/release.json'))['tag'])")
           PRE=$(python3 -c "import json;print('--prerelease' if json.load(open('build/out/release.json'))['snapshot'] else '')")
           python3 tools/changelog.py notes > build/notes.md
+          # the pack ships only the mod part of LLM Commander: link the matching Rust bridge
+          # (rolling pre-release bridge-<VERSION>, published by the LLMCommander CI on release/*)
+          BR=$(gh api "repos/wafelmolt/faf-WAFL_LLMCommander/releases?per_page=30" --jq '[.[] | select(.tag_name | startswith("bridge-"))][0] | [.tag_name, .html_url, .target_commitish, .name] | @tsv' 2>/dev/null || true)
+          if [ -n "$BR" ]; then
+            IFS=$'\t' read -r BTAG BURL BREF BNAME <<< "$BR"
+            printf '\n### LLM Commander bridge (Rust binary, not in the zip)\n\nCompatible bridge: [%s](%s) (%s). Download the Linux or Windows binary and put it in `WAFL_LLMCommander/bin/`.\n' "$BTAG" "$BURL" "$BNAME" >> build/notes.md
+          else
+            echo "::warning::no bridge-* release found in faf-WAFL_LLMCommander"
+          fi
           if gh release view "$TAG" >/dev/null 2>&1; then
             # release (or draft) created by hand on the tag: fill it instead of failing
             gh release upload "$TAG" build/out/*.zip --clobber
