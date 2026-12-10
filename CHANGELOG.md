@@ -14,6 +14,16 @@ Author: Wafèlmolt. Pack versions use semver (MAJOR.MINOR.PATCH), scheme validat
 
 ## 3.0.0 (2026-12-10)
 
+**First final release of the pack (3.0.0).** Content is the 3.0.0 snapshot line below (changes listed there), now published without the SNAPSHOT suffix. Hotfix 2026.12.2 tag = licence and docs only, mod files identical to 2026.12.1. LLM Commander 0.2.0-preview is included as is, on purpose, although not validated in game.
+
+**MAJOR: 3.0.0.** Two mods leave the pack (merged into others): an existing modset can no longer be reused as is, hence the major bump (judged on 12-09; the author's rule only covers adding a mod). Two distributions, like 2.0.0 of 12-09: classic (`WAFL_pack-3.0.0-SNAPSHOT.20261209+ddea162.zip`) and debug (`WAFL_pack-3.0.0-SNAPSHOT.20261209+dfb159e.debug.zip`, only LLM Commander differs, memory bisection and probe compiled in).
+
+- **WAFL_SupplyNetwork v23** (2026-12-09, monorepo wafelmolt/faf-WAFL_SupplyNetwork, PR #1): Evolving Unit Cap (v26) merged into Supply Network; lobby switches `EUC_Enabled` and `SN_Enabled` (on by default); factories rebalanced (range 17, throughput 20, limited battery via `SN_FactoryBattery` 1500/2000/3000, no longer root or relay). Not tested in game. Removed from the pack: Evolving Unit Cap (conflicts).
+- **WAFL_SupplyNetworkDLAICompat v22** (2026-12-09, same repository): merge of EvolvingCap DLAI Compat (v21: `CapAI.lua`) and SupplyNetwork DLAI Compat (`SupplyAI.lua`). Removed from the pack: EvolvingCap DLAI Compat (conflicts).
+- **Removed from the pack**: WAFL_EvolvingUnitCap (v26, merged into Supply Network v23) and WAFL_EvolvingCapDLAICompat (v21, merged into SupplyNetwork DLAI Compat v22). Do not enable them with this pack.
+- Load order: `wafl_order.py` updated (chain without EUC or EvolvingCap Compat, monorepo sources via `WAFL_SN_REPO`). The mod_info of the other mods were regenerated in /mnt/project-files; their repositories (AIPatch, Hotfix, i18n) must drop the same line at their next commit.
+- Unchanged since 2.0.0-SNAPSHOT.20261209+d73b610 / 0cf8fe2.debug: Lobby v11, Station v18, Pacing v6, AI Patch v10 (e9fd5da), Perf v6, i18n v5, Hotfix 2026.12.1, LLM Commander 0.2.0-preview. Only their `mod_info.lua` are regenerated (order block without the two removed mods; LLM Commander's, which belongs to its own repository, still names the old uids, harmless).
+
 ## 3.0.0-SNAPSHOT.20261210+2fe819f (2026-12-10)
 
 ## 3.0.0-SNAPSHOT.20261209+2fe819f (2026-12-09)
