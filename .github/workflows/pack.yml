@@ -57,25 +57,18 @@ jobs:
         run: |
           TAG=$(python3 -c "import json;print(json.load(open('build/out/release.json'))['tag'])")
           PRE=$(python3 -c "import json;print('--prerelease' if json.load(open('build/out/release.json'))['snapshot'] else '')")
-          python3 tools/changelog.py notes > build/notes.md
-          # the pack ships only the mod tree of LLM Commander: link the matching mod + bridge snapshot
-          # (rolling pre-release snapshot-<VERSION>, published by the LLMCommander CI on release/*; older: bridge-<VERSION>)
-          BR=$(gh api "repos/wafelmolt/faf-WAFL_LLMCommander/releases?per_page=30" --jq '[.[] | select(.tag_name | (startswith("snapshot-") or startswith("bridge-")))][0] | [.tag_name, .html_url, .target_commitish, .name] | @tsv' 2>/dev/null || true)
-          if [ -n "$BR" ]; then
-            IFS=$'\t' read -r BTAG BURL BREF BNAME <<< "$BR"
-            printf '\n### LLM Commander bridge (Rust binary, not in the zip)\n\nCompatible mod + bridge snapshot: [%s](%s) (%s). Download `wafl-llm-bridge_*.zip` (Linux and Windows binaries, `env.example`, `wafl-llm-run.sh`) and put its content in `WAFL_LLMCommander/bin/`.\n' "$BTAG" "$BURL" "$BNAME" >> build/notes.md
-          else
-            echo "::warning::no snapshot-*/bridge-* release found in faf-WAFL_LLMCommander"
-          fi
+          SNAP=$(python3 -c "import json;print(str(json.load(open('build/out/release.json'))['snapshot']).lower())")
+          python3 tools/release_notes.py "$TAG" "$SNAP" build
+          TITLE=$(cat build/title.txt)
           if gh release view "$TAG" >/dev/null 2>&1; then
             # release (or draft) created by hand on the tag: fill it instead of failing
             gh release upload "$TAG" build/out/*.zip --clobber
             BODY=$(gh release view "$TAG" --json body --jq .body)
             # keep hand-written release notes; only fill them when empty
             if [ -z "$(echo "$BODY" | tr -d '[:space:]')" ]; then NOTES="--notes-file build/notes.md"; else NOTES=""; fi
-            gh release edit "$TAG" --title "$TAG" $NOTES --draft=false ${PRE:+--prerelease}
+            gh release edit "$TAG" --title "$TITLE" $NOTES --draft=false ${PRE:+--prerelease}
           else
-            gh release create "$TAG" build/out/*.zip --title "$TAG" --notes-file build/notes.md $PRE
+            gh release create "$TAG" build/out/*.zip --title "$TITLE" --notes-file build/notes.md $PRE
           fi
           echo "TAG=$TAG" >> "$GITHUB_ENV"
 
