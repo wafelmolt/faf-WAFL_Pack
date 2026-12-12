@@ -10,7 +10,9 @@ Author: Wafèlmolt. Pack versions use semver (MAJOR.MINOR.PATCH), scheme validat
 - While the pack is not validated in game: `X.Y.Z-SNAPSHOT.yyyymmdd+SHA` (SHA = first 7 characters of the sha256 of the content). Once validated: `X.Y.Z` alone.
 - Each mod keeps its own vN (uid = fixed prefix + vN).
 
-## [Unreleased] — mods updated since 3.1.0
+## [Unreleased] — mods updated since 3.1.0-SNAPSHOT.20261212+107395d
+
+## 3.1.0-SNAPSHOT.20261212+107395d (2026-12-12)
 
 ## 3.1.0 (2026-12-11)
 
