@@ -121,14 +121,14 @@
  ],
  "packed": {
   "WAFL_DarkLegacyLobbyPatch": "5292589ebc11056b5d677bdfdcf91e00a40d70b4",
-  "WAFL_SupplyNetwork": "d57cba0ffd6afeb281e47bd3b553fe3c97d7c12e",
-  "WAFL_SupplyNetworkDLAICompat": "d57cba0ffd6afeb281e47bd3b553fe3c97d7c12e",
+  "WAFL_SupplyNetwork": "93e5b2281ac26822acf5a867e18e92660feb29e4",
+  "WAFL_SupplyNetworkDLAICompat": "93e5b2281ac26822acf5a867e18e92660feb29e4",
   "WAFL_ResearchStation": "5aefe882cbdd77632fa16f7d5189c04813875abe",
   "WAFL_ResearchPacingPatch": "5aefe882cbdd77632fa16f7d5189c04813875abe",
-  "WAFL_DarkLegacyAIPatch": "e2b774d88810efff8c232fd014da3526b329a51b",
+  "WAFL_DarkLegacyAIPatch": "b8afbb043756161c99ee855ac8ba7a5c55b804c9",
   "WAFL_Perf": "8fe0c1170c6f153d926c7b9b52f3127c91c114d8",
   "WAFL_DarkSideI18n": "132d55779419bff099312b519ef563566bc8598c,852b7f1c076aabfc6a1360e382eece53c79042d9",
   "WAFL_DarkLegacyHotfix": "9a39a08da651435331fac6cea0acb36fc7f2e267",
-  "WAFL_LLMCommander": "4d5d0503df48633a3f5a075249983d01b82de725"
+  "WAFL_LLMCommander": "94a21de7f02c2dc17502292fbd65201c080fac21"
  }
 }
