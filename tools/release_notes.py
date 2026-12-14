@@ -5,8 +5,8 @@ Usage: release_notes.py <tag> <snapshot:true|false> <out_dir>
 Writes <out_dir>/title.txt and <out_dir>/notes.md.
 Body = CHANGELOG.md "[Unreleased]" section (heading dropped) + LLM Commander bridge section + signature
 + compare link to the previous final release (final only).
-Bridge: final pack -> the final Release of LLM Commander named after its VERSION file (stable, same commit
-as the packed mod), else newest snapshot-*/bridge-* pre-release. Snapshot pack -> newest snapshot-*/bridge-*.
+Bridge: the Release of LLM Commander named after its VERSION file (stable or tagged pre-release, same commit
+as the packed mod, final or snapshot pack), else newest snapshot-*/bridge-* pre-release.
 Needs GH_TOKEN, build/repos.json (written by sync.py).
 """
 import json, pathlib, re, subprocess, sys
@@ -31,7 +31,7 @@ repos = json.loads((ROOT / 'build' / 'repos.json').read_text())
 vfile = pathlib.Path(repos.get('WAFL_LLMCommander', '')) / 'VERSION'
 version = vfile.read_text().strip() if vfile.is_file() else ''
 bridge = ''
-if not snapshot and version:
+if version:
     url = gh('api', f'repos/{LLMC}/releases/tags/{version}', '--jq', '.html_url')
     if url:
         bridge = (f'Matching bridge: [LLM Commander {version}]({url}). Download `wafl-llm-bridge_{version}.zip` '
