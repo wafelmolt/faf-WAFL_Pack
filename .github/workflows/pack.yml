@@ -1,7 +1,7 @@
 name: pack
 
 # Nightly: rebuild the pack when at least 1 mod changed since the last pack (tools/sync.py).
-# Each repo mod is taken from its newest release/* branch (main if none).
+# Each repo mod is taken from its newest release/* or patch/* branch (main if none).
 on:
   schedule:
     - cron: "0 2 * * *"  # 03:00 Paris in winter

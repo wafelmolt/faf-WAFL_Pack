@@ -5,7 +5,8 @@ Usage: sync.py [--force]
 A mod is "changed" when the git tree hash of its watched paths differs from the one recorded at the last pack.
 Writes build/state.json ({name: trees}) and, under GitHub Actions, rebuild=true|false to $GITHUB_OUTPUT.
 Rebuild (nightly) when >= 1 mod changed, or on --force.
-"ref": "release/*" = newest release/<version> branch of the repo (natural sort), else main.
+"ref": "release/*" = newest release/<version> or patch/<version> branch of the repo (natural sort of the
+version numbers; on a tie patch/ wins), else main.
 Env: WAFL_MODS_TOKEN = token that can read the private mod repos.
 """
 import base64, json, os, pathlib, re, shutil, subprocess, sys
@@ -31,8 +32,8 @@ def resolve(repo, ref):
     if ref != 'release/*':
         return ref
     url, opts = remote(repo)
-    heads = subprocess.check_output(['git', *opts, 'ls-remote', '--heads', url, 'refs/heads/release/*'], text=True).split()[1::2]
-    nat = lambda h: [int(n) for n in re.findall(r'\d+', h)]
+    heads = subprocess.check_output(['git', *opts, 'ls-remote', '--heads', url, 'refs/heads/release/*', 'refs/heads/patch/*'], text=True).split()[1::2]
+    nat = lambda h: ([int(n) for n in re.findall(r'\d+', h)], h.startswith('refs/heads/patch/'))
     return max(heads, key=nat).removeprefix('refs/heads/') if heads else 'main'
 
 def clone(repo, ref, cache={}):
